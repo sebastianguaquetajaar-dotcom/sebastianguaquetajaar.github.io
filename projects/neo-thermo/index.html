@@ -228,7 +228,7 @@
       <section class="case-section page-width">
         <div class="case-section-label reveal">
           <span>05</span>
-          <h2>The build was not a straight line</h2>
+          <h2>Troubleshooting the prototype</h2>
         </div>
         <div class="build-log reveal">
           <article>
@@ -307,12 +307,13 @@
         </div>
         <div class="case-prose offset-prose reveal">
           <p>
-            These results were encouraging, but the dataset was small and the
-            benchtop setup did not establish clinical performance. I would not
-            use the model or the prototype to make a medical claim.
+            I calibrated the model on a separate run. In this 15-minute evaluation, measured temperatures ranged from 20.9 to 30.5 °C. The largest error was 1.42 °C at minute 3. The estimate at minute 12 also missed the ±1 °C criterion.
           </p>
           <p>
-            The poster testing also recorded an eight-minute warm-up to 34°C
+            All ten readings came from one run below the 34–37 °C target. The next question is whether the model stays accurate at operating temperature across repeated trials and flow rates. These data alone cannot establish controller accuracy or clinical performance.
+          </p>
+          <p>
+            In a separate test, the team recorded an eight-minute warm-up to 34°C
             and successful heater shutdown when a temperature-sensor connection
             was removed. Usability testing had not yet been completed.
           </p>
@@ -362,3 +363,4 @@
     </footer>
   </body>
 </html>
+
