@@ -37,168 +37,65 @@
 
     <main id="main">
       <section class="home-hero page-width" id="top">
-        <div class="hero-main reveal">
-          <p class="kicker">Biomedical Engineering + Mechanical Engineering</p>
+        <div class="hero-main">
+          <p class="kicker">Duke Engineering · Class of 2029</p>
           <h1>Hi, I’m Sebastian.</h1>
-          <p class="hero-intro">
-            I’m a Duke engineering student who likes projects that move between
-            CAD, circuitry, physical prototypes, and testing. I’m especially
-            interested in medical devices and product development.
-          </p>
+          <p class="hero-intro">I study biomedical engineering at Duke. Last summer, I worked with two engineering students at Makerere University on a way to warm the air traveling through a newborn’s breathing tube.</p>
           <div class="hero-links">
-            <a class="button button-dark" href="#work">View my projects</a>
-            <a class="plain-link" href="Sebastian-Guaqueta-Jaar-Resume.pdf" download>
-              Download résumé <span aria-hidden="true">↓</span>
-            </a>
+            <a class="button button-dark" href="#work">My projects ↓</a>
+            <a class="plain-link" href="Sebastian-Guaqueta-Jaar-Resume.pdf">View résumé →</a>
           </div>
+          <p class="availability">Seeking Summer 2027 internships in R&amp;D and product development</p>
         </div>
-
-        <aside class="current-card reveal" aria-label="Current information">
-          <p class="small-label">Currently</p>
-          <dl>
-            <div>
-              <dt>At</dt>
-              <dd>Duke University</dd>
-            </div>
-            <div>
-              <dt>Graduating</dt>
-              <dd>May 2029</dd>
-            </div>
-            <div>
-              <dt>Coursework</dt>
-              <dd>Quantitative Physiology, Mechanics of Solids, and ECE Fundamentals</dd>
-            </div>
-            <div>
-              <dt>Looking for</dt>
-              <dd>Summer 2027 engineering internships</dd>
-            </div>
-          </dl>
-        </aside>
+        <a class="spotlight" href="projects/neo-thermo/">
+          <img src="assets/neo-thermo-prototype.jpg" fetchpriority="high" width="1008" height="1046"
+            alt="Neo-Thermo prototype with insulated wrap, controller, display and power supply">
+          <div><span>DukeEngage · Summer 2026</span><strong>Neo-Thermo <span aria-hidden="true">→</span></strong>
+          The heating wrap and controller I assembled at Duke</div>
+        </a>
       </section>
 
       <section class="work page-width" id="work" aria-labelledby="work-title">
-        <div class="section-intro reveal">
-          <p class="kicker">Selected projects</p>
-          <h2 id="work-title">Three projects I can talk through in detail.</h2>
-          <p>
-            These pages go beyond the résumé: what the project needed to do,
-            what I was responsible for, what we tested, and what I would change next.
-          </p>
+        <div class="section-intro">
+          <h2 id="work-title">Selected projects</h2>
         </div>
-
-        <article class="feature-card reveal">
-          <a class="feature-media project-cover project-cover-contain" href="projects/neo-thermo/" aria-label="Read the Neo-Thermo project">
-            <img
-              src="assets/neo-thermo-prototype.jpg"
-              alt="Neo-Thermo prototype with insulated heating wrap, blue electronics enclosure, OLED display, indicator lights, and power adapter"
-            />
-            <span class="cover-label">Neo-Thermo · working prototype</span>
+        <article class="bench">
+          <a href="projects/neo-thermo/" class="wrap-photo">
+            <img src="assets/neo-thermo-heating-wrap.jpg" alt="Inside the opened Neo-Thermo wrap, with the heater and sensor wiring exposed">
           </a>
-          <div class="feature-copy">
-            <p class="project-context">DukeEngage BioSpark · Summer 2026</p>
-            <h3><a href="projects/neo-thermo/">Neo-Thermo</a></h3>
-            <p>
-              An approximately $65 early-stage system designed to monitor and warm
-              gas in neonatal respiratory tubing for resource-limited hospitals.
-            </p>
-            <dl class="quick-results">
-              <div>
-                <dt>0.64°C</dt>
-                <dd>temperature-model MAE</dd>
-              </div>
-              <div>
-                <dt>8/10</dt>
-                <dd>estimates within ±1°C</dd>
-              </div>
-              <div>
-                <dt>~300</dt>
-                <dd>healthcare needs reviewed</dd>
-              </div>
-            </dl>
-            <p class="role-note">
-              <strong>My role:</strong> Duke-side electronics integration,
-              Arduino programming, troubleshooting, and preliminary thermal testing.
-            </p>
-            <a class="project-link" href="projects/neo-thermo/">
-              Read the case study <span aria-hidden="true">→</span>
-            </a>
+          <div>
+            <p class="project-context">Neo-Thermo · Duke and Makerere</p>
+            <h3>Measuring air temperature from outside the tube</h3>
+            <p>We wanted to keep the sensors out of the airflow. I programmed the Arduino and used readings from the heater and the outside of the tube to estimate the temperature inside.</p>
+            <p>In one bench test, eight of ten estimates came within 1 °C of the thermometer reading. The air only reached 30.5 °C in that run, so we still needed to check the model at 34–37 °C.</p>
+            <a class="project-link" href="projects/neo-thermo/">See the prototype and test data →</a>
           </div>
         </article>
-
-        <div class="project-card-grid">
+        <div class="wearable-row">
           <article class="project-card reveal">
-            <a class="card-media project-cover" href="projects/medication-adherence/" aria-label="Read the medication adherence project">
-              <img
-                src="assets/medication-pill-module.jpg"
-                alt="Medication-adherence prototype with an illuminated pill-bottle module mounted on a white electronics enclosure"
-                loading="lazy"
-              />
-              <span class="cover-label">Medication-adherence system · pill-bottle module</span>
+            <a class="wearable-photos" href="projects/medication-adherence/">
+              <img src="assets/medication-wristband.jpg" alt="Our wristband prototype with an adjustable strap">
+              <img src="assets/medication-pill-module.jpg" alt="The pill bottle lit up during a reminder">
             </a>
             <div class="card-copy">
-              <p class="project-context">EGR 101 Design · Fall 2025</p>
-              <h3><a href="projects/medication-adherence/">Medication-adherence alarm</a></h3>
-              <p>
-                A BLE/NFC-connected wristband system created to help adults with
-                ADHD notice and confirm scheduled medication alerts.
-              </p>
-              <p class="role-note">
-                <strong>My role:</strong> Concept generation and screening,
-                CAD, and medium-fidelity physical prototyping.
-              </p>
-              <a class="project-link" href="projects/medication-adherence/">
-                Read the case study <span aria-hidden="true">→</span>
-              </a>
-            </div>
-          </article>
-
-          <article class="project-card reveal">
-            <a class="card-media research-cover" href="projects/biomimicry-hull/" aria-label="Read the biomimicry hull research project">
-              <span class="research-cover-top">Published research · NHSJS</span>
-              <strong>Nature-inspired hull design</strong>
-              <dl>
-                <div>
-                  <dt>4</dt>
-                  <dd>hull designs</dd>
-                </div>
-                <div>
-                  <dt>3×</dt>
-                  <dd>trials each</dd>
-                </div>
-                <div>
-                  <dt>20+</dt>
-                  <dd>applications reviewed</dd>
-                </div>
-              </dl>
-              <span class="research-cover-foot">Read the study <span aria-hidden="true">→</span></span>
-            </a>
-            <div class="card-copy">
-              <p class="project-context">Published research · 2025</p>
-              <h3><a href="projects/biomimicry-hull/">Biomimicry in hull design</a></h3>
-              <p>
-                An experimental comparison of four hull patterns, supported by
-                a literature review of more than 20 biomimicry applications.
-              </p>
-              <p class="role-note">
-                <strong>My role:</strong> Research question, literature review,
-                experimental design, data analysis, and a 10-page LaTeX paper.
-              </p>
-              <a class="project-link" href="projects/biomimicry-hull/">
-                Read the case study <span aria-hidden="true">→</span>
-              </a>
+              <p class="project-context">EGR 101 · Fall 2025</p>
+              <h3><a href="projects/medication-adherence/">Medication reminder wristband</a></h3>
+              <p>Our team designed a reminder that you dismiss by tapping your wristband against the pill bottle. I made the wristband CAD models and mockups to see how the electronics would fit against the wrist.</p>
+              <a class="project-link" href="projects/medication-adherence/">See how we tested it →</a>
             </div>
           </article>
         </div>
+        <article class="publication">
+          <p class="project-context">National High School Journal of Science · 2025</p>
+          <h3>Biomimicry in hull design</h3>
+          <p>I built four model hulls and ran three trials per design. The flat bottom was fastest, while the shark-skin-inspired hull had the greatest buoyancy.</p>
+          <a class="project-link" href="projects/biomimicry-hull/">Read the results and paper →</a>
+        </article>
       </section>
 
       <section class="ongoing page-width" aria-labelledby="ongoing-title">
-        <div class="section-intro compact-intro reveal">
-          <p class="kicker">Ongoing team work</p>
-          <h2 id="ongoing-title">Projects still in progress.</h2>
-          <p>
-            I’m listing these honestly as current work rather than presenting
-            them as finished case studies.
-          </p>
+        <div class="section-intro">
+          <h2 id="ongoing-title">Ongoing design work</h2>
         </div>
         <div class="ongoing-list">
           <article class="ongoing-item reveal">
@@ -225,7 +122,7 @@
               />
               <figcaption>
                 Team design overview. My work focused on the anchor mechanism,
-                handle geometry, and related mechanical components rather than the PCB.
+                handle geometry and mechanical drawings.
               </figcaption>
             </figure>
           </article>
@@ -253,19 +150,9 @@
       <section class="about page-width" id="about" aria-labelledby="about-title">
         <div class="about-copy reveal">
           <p class="kicker">About</p>
-          <h2 id="about-title">Why both BME and mechanical engineering?</h2>
-          <p>
-            I’m interested in the point where a clinical need becomes a physical
-            system: a mechanism, sensor, enclosure, test plan, or manufacturing
-            decision. Studying both fields gives me room to understand the medical
-            context while building a deeper mechanical foundation.
-          </p>
-          <p>
-            At Duke, my work has included medical-device teams, global health
-            design, embedded electronics, CAD, and physical testing. I’m still
-            early in my engineering education, and this portfolio will keep changing
-            as the projects do.
-          </p>
+          <h2 id="about-title">What I’m working on at Duke</h2>
+          <p>I’m especially interested in how a device fits the person using it, from the shape of a surgical handle to a wrist connection that can adjust as a child grows.</p>
+          <p>In physiology lab, I fitted a Hill model to muscle force and velocity data. In mechanics lab, I tested how material, span and cross-section orientation affect bending stiffness.</p>
         </div>
 
         <aside class="skills-card reveal">
@@ -279,8 +166,8 @@
             <p>Arduino, Java, Python, circuit assembly, soldering, sensor and relay integration</p>
           </div>
           <div class="skill-group">
-            <h4>Testing and communication</h4>
-            <p>Sensor calibration, thermal testing, data analysis, technical posters, presentations, LaTeX</p>
+            <h4>Measurement and analysis</h4>
+            <p>MATLAB, LabVIEW, LabScribe, sensor calibration, thermal testing, regression and curve fitting</p>
           </div>
         </aside>
       </section>
@@ -303,7 +190,7 @@
               target="_blank"
               rel="noopener noreferrer"
             >
-              LinkedIn <span aria-hidden="true">↗</span>
+              LinkedIn <span aria-hidden="true">→</span>
             </a>
             <a class="plain-link plain-link-light" href="Sebastian-Guaqueta-Jaar-Resume.pdf" download>
               Résumé <span aria-hidden="true">↓</span>
@@ -319,3 +206,4 @@
     </footer>
   </body>
 </html>
+
