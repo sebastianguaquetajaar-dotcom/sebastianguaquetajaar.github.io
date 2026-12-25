@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Sebastian Guaqueta Jaar's EGR 105 team project at Duke: a Python application for time-windowed physiological signal analysis and automated reporting." />
+    <meta name="theme-color" content="#071725" />
+    <meta property="og:title" content="Biomedical Sleep Study Analysis Software — Sebastian Guaqueta Jaar" />
+    <meta property="og:type" content="article" />
+    <link rel="icon" href="../../assets/sgj-mark.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="../../styles.css" />
+    <script src="../../script.js" defer></script>
+    <script src="media.js" defer></script>
+    <title>Biomedical Sleep Study Analysis Software — Sebastian Guaqueta Jaar</title>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to main content</a>
+    <header class="site-header" data-header>
+      <a class="brand" href="../../" aria-label="Sebastian Guaqueta Jaar, home">
+        <span class="brand-mark" aria-hidden="true">SGJ</span>
+        <span>Sebastian Guaqueta Jaar</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a href="../../#work">Projects</a>
+        <a href="../../#about">About</a>
+        <a href="../../Sebastian-Guaqueta-Jaar-Resume.pdf" download>Résumé</a>
+      </nav>
+      <a class="header-contact" href="mailto:sebastian.guaquetajaar@duke.edu">Email me</a>
+    </header>
+
+    <main id="main" class="sleep-case">
+      <section class="case-hero page-width">
+        <a class="back-link" href="../../#work">← All projects</a>
+        <p class="kicker">Duke EGR 105 · Fall 2025</p>
+        <h1>Biomedical sleep study analysis software</h1>
+        <p class="case-summary">Our team developed a Python application that turns raw polysomnography recordings into physiological metrics, signal plots and structured PDF reports. My work focused on analyzing selected time intervals rather than requiring users to process an entire recording.</p>
+        <dl class="case-facts">
+          <div><dt>Team</dt><dd>Four engineering students, Pratt School of Engineering</dd></div>
+          <div><dt>My role</dt><dd>Respiration analysis in early development; time-window selection and integration in the final application</dd></div>
+          <div><dt>Tools</dt><dd>Python, NumPy, SciPy signal-processing methods, Matplotlib, Tkinter, FPDF, Git</dd></div>
+          <div><dt>Data and scope</dt><dd>Course-provided, PhysioNet-derived recordings; educational analysis, not a clinical diagnostic tool</dd></div>
+        </dl>
+        <ul class="sleep-jump-links" aria-label="On this page">
+          <li><a href="#my-work">My contributions ↓</a></li>
+          <li><a href="#workflow">System architecture ↓</a></li>
+          <li><a href="#outputs">Project outputs ↓</a></li>
+        </ul>
+      </section>
+
+      <section class="case-section page-width" id="my-work">
+        <div class="case-section-label"><h2>My contributions</h2></div>
+        <div class="case-prose sleep-prose">
+          <p class="lead">I worked on the connection between the user's selected interval and the signal-analysis functions.</p>
+          <dl class="sleep-functions">
+            <div><dt><code>get_time_window()</code></dt><dd>Prompted for start and end times. Defaults corresponded to the beginning and end of the recording, so the user could analyze the full dataset or isolate a region of interest.</dd></div>
+            <div><dt><code>analyze_windowed_data()</code></dt><dd>Extracted the available signal samples within the chosen interval, coordinated the team's analysis functions and combined their outputs into a results dictionary for reporting.</dd></div>
+          </dl>
+          <figure class="sleep-window">
+            <div class="sleep-window-label"><strong>Full recording</strong><span>Selected interval</span></div>
+            <div class="sleep-window-track" aria-hidden="true"><span></span><span class="selected"></span><span></span></div>
+            <div class="sleep-window-ticks" aria-hidden="true"><span>Beginning</span><span>Start</span><span>End</span><span>End of recording</span></div>
+            <figcaption>Conceptual diagram of the time-window selection. No physiological measurements or actual timestamps are plotted.</figcaption>
+          </figure>
+          <h3>Earlier work: detecting breaths from respiratory flow</h3>
+          <p>In Milestone C, I developed the respiration module using the Python standard library. My approach smoothed the flow trace with a five-point moving average, identified troughs subject to a minimum prominence and 1.5-second spacing, and calculated breath counts, rate and long pauses. The module wrote structured results for three course datasets to JSON. This was the earlier standalone implementation, not a claim about the final application's exact algorithm.</p>
+        </div>
+      </section>
+
+      <section class="case-section page-width" id="workflow">
+        <div class="case-section-label"><h2>How the application worked</h2></div>
+        <div class="sleep-prose">
+          <p class="sleep-intro">The application identified which signals were present, rather than assuming every file contained all four channels.</p>
+          <figure class="sleep-architecture">
+            <div class="sleep-flow-stage">
+              <h3>Input and preparation</h3>
+              <ol class="sleep-flow" aria-label="Input and preparation">
+                <li><strong>PhysioNet-derived CSV</strong><small>Course recordings</small></li>
+                <li><strong>File selection</strong><small>Tkinter</small></li>
+                <li><strong>CSV parsing</strong><small>Identify available signals</small></li>
+                <li><strong>Data arrays</strong><small>NumPy</small></li>
+              </ol>
+            </div>
+            <span class="sleep-flow-down" aria-hidden="true">↓</span>
+            <div class="sleep-flow-stage sleep-flow-focus">
+              <h3>My primary contribution: interval analysis and integration</h3>
+              <ol class="sleep-flow" start="5" aria-label="Interval analysis and integration">
+                <li><strong>Select time window</strong><small>Start and end times</small></li>
+                <li><strong>Signal analysis</strong><small>Extract interval and call team modules</small></li>
+                <li><strong>Combined results</strong><small>Metrics and rule-based classification</small></li>
+              </ol>
+            </div>
+            <span class="sleep-flow-down" aria-hidden="true">↓</span>
+            <div class="sleep-flow-stage">
+              <h3>Outputs</h3>
+              <ol class="sleep-flow" start="8" aria-label="Application outputs">
+                <li><strong>Signal visualizations</strong><small>Matplotlib</small></li>
+                <li><strong>PDF report</strong><small>FPDF</small></li>
+              </ol>
+            </div>
+            <figcaption>Application architecture. The highlighted stages show where my windowing and integration functions sit; the signal-specific algorithms and reporting were developed collaboratively.</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="case-section page-width">
+        <div class="case-section-label"><h2>Four physiological signals</h2></div>
+        <div class="sleep-prose">
+          <p class="sleep-intro">The team used signal peaks, troughs, timing and summary statistics to calculate metrics for the channels present in each file.</p>
+          <div class="sleep-signal-grid">
+            <article>
+              <h3>ECG</h3>
+              <p>Peaks associated with QRS complexes were used to count detected beats, estimate average heart rate, find voltage extrema and flag unusually long intervals between beats.</p>
+              <p class="sleep-method"><strong>Rate:</strong> 60 × (number of beats − 1) / time between the first and last detected beats (seconds).</p>
+            </article>
+            <article>
+              <h3>Blood pressure</h3>
+              <p>Waveform peaks and troughs were used to estimate average systolic and diastolic pressures, maximum systolic pressure, pressure extrema and potential missing beats.</p>
+            </article>
+            <article>
+              <h3>Respiration</h3>
+              <p>Detected breaths were used to compute average respiration rate, breath count and flow extrema. In the integrated application, gaps greater than 10 seconds between detected breaths were flagged as potential apnea events.</p>
+            </article>
+            <article>
+              <h3>Oxygen saturation (SpO₂)</h3>
+              <p>Calculated mean and minimum/maximum saturation and flagged low-oxygen events. The initial milestone used an 85% threshold; the integrated classification used 92%.</p>
+            </article>
+          </div>
+          <h3>Combining respiratory and oxygen-saturation findings</h3>
+          <p>When both channels were available, our team combined the two event flags into the assignment's four-category classification.</p>
+          <table class="sleep-table">
+            <caption>Assignment-specific event logic</caption>
+            <thead><tr><th scope="col">Apnea event</th><th scope="col">Low-oxygen event</th><th scope="col">Classification</th></tr></thead>
+            <tbody>
+              <tr><td>No</td><td>No</td><td>Normal sleep</td></tr>
+              <tr><td>Yes</td><td>No</td><td>Apnea</td></tr>
+              <tr><td>No</td><td>Yes</td><td>Hypoxia</td></tr>
+              <tr><td>Yes</td><td>Yes</td><td>Hypoxia apnea</td></tr>
+            </tbody>
+          </table>
+          <p class="sleep-note">These labels and thresholds were educational rules defined for the assignment, not independently validated clinical criteria. The software did not use machine learning or provide a medical diagnosis.</p>
+        </div>
+      </section>
+
+      <section class="case-section page-width">
+        <div class="case-section-label"><h2>Development milestones</h2></div>
+        <ol class="sleep-timeline">
+          <li><span>Milestone D</span><div><h3>Biomedical research</h3><p>Reviewed the four physiological signals, sensing methods, sleep-related events and the format of the underlying data.</p></div></li>
+          <li><span>Milestone C</span><div><h3>Individual algorithms</h3><p>Developed standalone signal-analysis functions using standard-library Python and structured JSON output. My module focused on respiration.</p></div></li>
+          <li><span>Milestone B</span><div><h3>Integrated signal processing</h3><p>Introduced NumPy arrays, SciPy-based peak detection, multichannel plots, combined event logic and a shared Git workflow.</p></div></li>
+          <li><span>Milestone A</span><div><h3>Application and reporting</h3><p>Added file selection, dynamic channel identification, time-window analysis and automated PDF reporting. I implemented the two functions that connected interval selection to the analysis modules.</p></div></li>
+        </ol>
+      </section>
+
+      <section class="case-section page-width" id="outputs">
+        <div class="case-section-label"><h2>Project outputs</h2></div>
+        <div class="sleep-prose">
+          <p class="sleep-intro">The application was designed to provide labeled signal plots, structured metrics and automatically generated reports.</p>
+          <div class="sleep-media-grid">
+            <section class="sleep-media-slot" aria-labelledby="graphs-title">
+              <h3 id="graphs-title">Physiological signal graphs</h3>
+              <p class="sleep-media-status" data-media-empty="graphs">Original graphs not yet posted.</p>
+              <div class="sleep-media-items" data-media-list="graphs"></div>
+            </section>
+            <section class="sleep-media-slot" aria-labelledby="reports-title">
+              <h3 id="reports-title">Generated PDF reports</h3>
+              <p class="sleep-media-status" data-media-empty="reports">Original report files not yet posted.</p>
+              <div class="sleep-media-items" data-media-list="reports"></div>
+            </section>
+            <section class="sleep-media-slot" aria-labelledby="video-title">
+              <h3 id="video-title">Project presentation and demonstration</h3>
+              <p class="sleep-media-status" data-media-empty="videos">Original presentation video not yet posted.</p>
+              <div class="sleep-media-items" data-media-list="videos"></div>
+            </section>
+          </div>
+        </div>
+      </section>
+
+      <section class="case-section page-width">
+        <div class="case-section-label"><h2>Testing and limitations</h2></div>
+        <div class="sleep-prose">
+          <p>We worked with datasets containing different channel combinations and checked selected calculated metrics against the source data. In my earlier respiration module, I used small test cases to check duration, extrema, detected breaths, rate and the long-pause flag.</p>
+          <p>The team encountered file-dialog blocking, TypeErrors and discrepancies between start and end inputs during integration. Our final sprint retrospective records that we identified and addressed those problems, but also that we needed further output verification. A report-generation issue when respiration data was absent was documented; I have not confirmed its final resolution.</p>
+          <p class="lead">The key lesson was to handle absent data and interval boundaries before passing a result to another module.</p>
+          <p>The project produced an integrated educational analysis application, but no measured accuracy, clinical validation or comprehensive passing test suite is claimed. Repeatable tests for missing channels, empty windows and end-to-end PDF generation would be the next step.</p>
+          <h3>Technical skills</h3>
+          <ul class="simple-tags sleep-tags" aria-label="Technical skills">
+            <li>Python</li><li>NumPy</li><li>Matplotlib</li><li>SciPy</li><li>Signal processing</li><li>Time-series analysis</li><li>Peak detection</li><li>CSV / JSON</li><li>Tkinter</li><li>FPDF</li><li>Git</li><li>Software integration and testing</li>
+          </ul>
+        </div>
+      </section>
+
+      <nav class="case-navigation page-width" aria-label="Project navigation">
+        <a href="../../#work">← All projects</a>
+        <a href="../jurassic-duke/">Autonomous thermal detection robot →</a>
+      </nav>
+    </main>
+    <footer class="site-footer page-width">
+      <p>© <span data-year>2026</span> Sebastian Guaqueta Jaar</p>
+      <a href="mailto:sebastian.guaquetajaar@duke.edu">sebastian.guaquetajaar@duke.edu</a>
+    </footer>
+  </body>
+</html>
