@@ -1,11 +1,13 @@
 # Sleep study portfolio media
 
-This directory is intentionally empty of project outputs until Sebastian provides the original evidence. Do not generate substitute traces, screenshots, PDFs or video.
+The four WebP graphs and two PDFs are synthetic demonstration outputs from a later audit of the coursework implementation. The graphs include audit-added annotations and styling; the PDFs are the original generated report files. The case study identifies their provenance and educational purpose. Do not publish internal audit documents, private source code or patient recordings.
 
-To add original graphs, reports or presentation videos, place the approved files here and edit `projects/sleep-study/media.json`. The page automatically renders each listed item in its existing media section; no HTML or CSS edits are required. Each list may contain multiple items. Leave a list empty until its evidence is available.
+## Adding the original presentation
 
-- Graph item: `{"file":"actual-graph.webp","title":"Physiological signal graph","alt":"Describe the actual axes and signal shown","caption":"Describe the recording and plotted interval, if known."}`. Supported types: PNG, JPEG, WebP.
-- Report item: `{"file":"actual-report.pdf","title":"Generated report","caption":"Describe the actual report and input, if known."}`.
-- Video item: `{"file":"actual-presentation.mp4","title":"Project presentation","caption":"Describe what the actual presentation shows."}`. Supported types: MP4, WebM. Optional `poster` and `captions` fields reference an approved image and English WebVTT file in this folder.
+Place the approved MP4 or WebM in this directory. Add an entry to the `videos` array in `projects/sleep-study/media.json`, for example:
 
-These are examples of metadata structure, not examples of project outputs or results. Replace every example filename and description with the real file and accurate caption. If a video shows any classmates or contains their speech, confirm that sharing it is permitted. Prefer compressed MP4 with captions, and review plots and PDFs for personal identifiers or other information that should not be made public. Never publish raw patient records, grades or private group communications. Verify the populated page on desktop and mobile before merging.
+```json
+{"file":"actual-presentation.mp4","title":"Course project presentation","caption":"Describe the actual presentation."}
+```
+
+Replace the example with the actual file and accurate caption. Optional `poster` and `captions` fields refer to approved image and English WebVTT files in this folder. Leave the array empty until the authorized media is available; the page shows a text-only placeholder. Confirm sharing permission for classmates' appearances or speech and exclude private data. The original graphs and PDFs link directly from the case study; update their corresponding links/captions only when replacing an actual media file. Verify desktop and mobile display before merging.
