@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Autonomous thermal detection robot built by Sebastian Guaqueta Jaar and his ECE 110L lab partner at Duke. Sensor calibration, Arduino control and competition footage." />
+    <meta name="theme-color" content="#071725" />
+    <meta property="og:title" content="Autonomous Thermal Detection Robot — Sebastian Guaqueta Jaar" />
+    <meta property="og:type" content="article" />
+    <link rel="icon" href="../../assets/sgj-mark.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="../../styles.css" />
+    <script src="../../script.js" defer></script>
+    <title>Autonomous Thermal Detection Robot — Sebastian Guaqueta Jaar</title>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to main content</a>
+    <header class="site-header" data-header>
+      <a class="brand" href="../../" aria-label="Sebastian Guaqueta Jaar, home">
+        <span class="brand-mark" aria-hidden="true">SGJ</span>
+        <span>Sebastian Guaqueta Jaar</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a href="../../#work">Projects</a>
+        <a href="../../#about">About</a>
+        <a href="../../Sebastian-Guaqueta-Jaar-Resume.pdf" download>Résumé</a>
+      </nav>
+      <a class="header-contact" href="mailto:sebastian.guaquetajaar@duke.edu">Email me</a>
+    </header>
+    <main id="main" class="robot-case">
+      <section class="case-hero page-width">
+        <a class="back-link" href="../../#work">← All projects</a>
+        <div class="robot-hero-grid">
+          <div>
+            <p class="kicker">Duke ECE 110L · Fall 2026</p>
+            <h1>Autonomous thermal detection robot</h1>
+            <p class="case-summary">For our six-week Jurassic Duke design challenge, my lab partner and I built a robot that followed a line, detected cold targets along its route and shared the count with four other robots.</p>
+            <p class="robot-result"><strong>First place overall</strong><br />Our lab section won across all ECE 110 lab sections.</p>
+            <a class="project-link" href="#competition">Watch the competition footage ↓</a>
+          </div>
+          <figure class="robot-hero-photo">
+            <img src="../../assets/jurassic-duke-robot.webp" width="1050" height="1400" alt="Final CX-Bot robot on the competition course with its Arduino board, breadboard, wiring, wheels and sensor mounts visible" fetchpriority="high" />
+            <figcaption>Our completed robot on the Jurassic Duke course.</figcaption>
+          </figure>
+        </div>
+        <dl class="case-facts">
+          <div><dt>Team</dt><dd>Group 3 (Duke Gardens / Velociraptors), part of a five-robot lab section</dd></div>
+          <div><dt>My role</dt><dd>Programming, calibration, troubleshooting and subsystem integration with my partner</dd></div>
+          <div><dt>Hardware</dt><dd>Arduino Mega 2560, CX-Bot, QTI sensors, MLX90614, XBee</dd></div>
+          <div><dt>Software</dt><dd>Arduino C/C++, differential-drive steering, I²C and serial communication</dd></div>
+        </dl>
+      </section>
+
+      <section class="case-section page-width robot-demo" id="competition">
+        <div class="case-section-label"><h2>The competition run</h2></div>
+        <div class="robot-demo-grid">
+          <figure class="robot-video">
+            <video controls playsinline preload="none" poster="../../assets/jurassic-duke-video-poster.jpg" width="400" height="712" aria-label="23-second excerpt of the autonomous robot during the Jurassic Duke competition">
+              <source src="../../assets/jurassic-duke-run.mp4" type="video/mp4" />
+              <a href="../../assets/jurassic-duke-run.mp4">Download the competition clip (MP4)</a>
+            </video>
+            <figcaption>23-second excerpt of our competition run.</figcaption>
+          </figure>
+          <div class="case-prose">
+            <p class="lead">The robot had to tell the difference between the navigation line and the five transverse checkpoints.</p>
+            <p>At a checkpoint, it stopped to evaluate the nearby target, indicated the result with an RGB LED and resumed navigation. A count was encoded for the other robots in the wireless network.</p>
+            <p>In the footage, you can see the robot follow the marked course and change its LED state as it evaluates a target. The competition result belongs to our entire lab section, not just our robot.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="case-section page-width">
+        <div class="case-section-label"><h2>Getting the robot to follow the line</h2></div>
+        <div class="case-prose">
+          <p class="lead">A single threshold for all three sensors didn't work reliably.</p>
+          <p>Our QTI infrared reflectance sensors measure the time it takes a capacitor to discharge. Dark markings reflect less infrared light, leading to longer discharge times. We found that each sensor behaved differently and replaced the shared threshold with individual values.</p>
+          <table class="robot-table">
+            <caption>Thresholds in our saved final-demo code (µs of discharge time)</caption>
+            <thead><tr><th scope="col">Sensor</th><th scope="col">Line</th><th scope="col">Checkpoint</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Left</th><td>125</td><td>250</td></tr>
+              <tr><th scope="row">Center</th><td>150</td><td>250</td></tr>
+              <tr><th scope="row">Right</th><td>200</td><td>300</td></tr>
+            </tbody>
+          </table>
+          <p>We also moved the outer sensors inward and angled them toward the center to reduce gaps in coverage. The Arduino adjusted the independently driven wheels based on which sensors detected the line. A checkpoint required all three sensors to exceed their higher thresholds, and a state flag prevented counting the same marking twice.</p>
+        </div>
+      </section>
+
+      <section class="case-section page-width">
+        <div class="case-section-label"><h2>Detecting targets and sharing the count</h2></div>
+        <div class="case-prose">
+          <h3>Noncontact temperature sensing</h3>
+          <p>We connected an MLX90614 infrared thermometer over I²C and used ice to evaluate its response. We selected 55°F (about 12.8°C) as the cold-target threshold for the course. A valid reading below that threshold incremented the count and triggered a green LED; otherwise the LED indicated red.</p>
+          <h3>Wireless communication</h3>
+          <p>Each group used a different range of ASCII characters to communicate its count. Our Arduino used its Serial2 interface at 9600 baud with an XBee transceiver. For Group 3, the protocol mapped zero through five detections to the letters F through K, so another robot could identify both the originating group and its count.</p>
+          <table class="robot-table robot-encoding">
+            <caption>Group 3 detection-count encoding</caption>
+            <tbody><tr><th scope="row">Count</th><td>0</td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td></tr><tr><th scope="row">Character</th><td>F</td><td>G</td><td>H</td><td>I</td><td>J</td><td>K</td></tr></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="case-section page-width">
+        <div class="case-section-label"><h2>What I learned from testing</h2></div>
+        <div class="case-prose">
+          <p class="lead">Changing the steering code alone wasn't enough; the physical sensor placement mattered just as much.</p>
+          <p>My partner and I iterated on the sensor geometry, reflectance thresholds, motor commands and temperature feedback while integrating the electronics. Seeing how mechanical alignment and software decisions interact was the most useful part of this project.</p>
+          <p>The first-place finish and footage demonstrate a working competition prototype. I haven't included a formal detection-accuracy study or repeated-run reliability measurements here. For a more rigorous evaluation, I would test checkpoint recognition and target classification across repeated runs, different surface conditions and target distances.</p>
+        </div>
+      </section>
+      <nav class="case-navigation page-width" aria-label="Project navigation">
+        <a href="../../#work">← All projects</a>
+        <a href="../neo-thermo/">Neo-Thermo →</a>
+      </nav>
+    </main>
+    <footer class="site-footer page-width">
+      <p>© <span data-year>2026</span> Sebastian Guaqueta Jaar</p>
+      <a href="mailto:sebastian.guaquetajaar@duke.edu">sebastian.guaquetajaar@duke.edu</a>
+    </footer>
+  </body>
+</html>

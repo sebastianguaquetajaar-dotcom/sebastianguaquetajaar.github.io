@@ -1753,3 +1753,41 @@ a {
 @media(max-width:780px){
   .wearable-row .project-card {grid-template-columns:1fr;gap:1.5rem}
 }
+
+/* Jurassic Duke — original prototype photography and competition footage. */
+.robot-thumb {display:block;overflow:hidden;border-radius:10px;background:#eae9e4}
+.robot-thumb img {display:block;width:100%;height:clamp(17rem,29vw,22rem);object-fit:cover;object-position:center 48%}
+.robot-hero-grid {display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,.85fr);align-items:center;gap:clamp(2rem,5vw,5rem)}
+.robot-case .case-hero h1 {font-size:clamp(2.8rem,5.8vw,5.6rem);line-height:1.01;letter-spacing:-.045em;overflow-wrap:break-word}
+.robot-case .case-summary {font-size:clamp(1.05rem,1.8vw,1.35rem)}
+.robot-result {border-left:3px solid var(--teal);padding-left:1rem;margin:1.65rem 0 1.05rem;color:var(--muted)}
+.robot-result strong {color:var(--ink);font-size:1.15rem}
+.robot-hero-photo,.robot-video {margin:0;min-width:0}
+.robot-hero-photo img {display:block;width:100%;height:auto;border-radius:10px}
+.robot-hero-photo figcaption,.robot-video figcaption {padding:.75rem 0 0;background:none;color:var(--muted);font-size:.83rem;line-height:1.45}
+.robot-case .case-section {padding-block:clamp(3rem,6vw,5rem)}
+.robot-case .case-section-label h2 {font-size:clamp(1.85rem,3vw,2.85rem);overflow-wrap:break-word}
+.robot-demo {scroll-margin-top:5.5rem}
+.robot-demo-grid {display:grid;grid-template-columns:minmax(0,240px) minmax(0,1fr);gap:clamp(1.4rem,3vw,2.5rem);align-items:start}
+.robot-video video {display:block;width:100%;height:auto;aspect-ratio:400 / 712;background:#121c22;border-radius:8px}
+.robot-table {border-collapse:collapse;width:100%;max-width:34rem;margin:1.5rem 0 1.8rem;font-size:.9rem;text-align:left;font-variant-numeric:tabular-nums;table-layout:fixed}
+.robot-table caption {text-align:left;color:var(--muted);font-size:.83rem;margin-bottom:.7rem}
+.robot-table th,.robot-table td {padding:.65rem .5rem;border-bottom:1px solid var(--line)}
+.robot-table thead th {color:var(--teal);font-size:.83rem}
+.robot-table th {font-weight:650}
+.robot-encoding th {width:30%}
+.robot-encoding td {text-align:center;padding-inline:.15rem}
+.robot-case .case-prose h3 {font-size:1.2rem;margin:1.7rem 0 .6rem}
+.robot-case .case-prose h3:first-child {margin-top:0}
+@media(max-width:780px){
+  .robot-hero-grid {grid-template-columns:1fr;gap:1.75rem}
+  .robot-hero-photo {max-width:440px}
+  .robot-hero-photo img {max-height:500px;object-fit:contain;background:#eae9e4}
+  .robot-case .case-hero h1 {font-size:clamp(2.45rem,9.2vw,4rem)}
+  .robot-demo-grid {grid-template-columns:minmax(0,200px) minmax(0,1fr)}
+}
+@media(max-width:520px){
+  .robot-demo-grid {grid-template-columns:1fr}
+  .robot-video {max-width:280px}
+  .robot-table {font-size:.83rem}
+}
