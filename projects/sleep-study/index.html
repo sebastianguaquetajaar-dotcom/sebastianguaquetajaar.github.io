@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Sebastian Guaqueta Jaar's Duke EGR 105 project: respiratory signal processing, multi-channel physiological analysis and reproducible automated sleep study reporting." />
+    <meta name="theme-color" content="#071725" />
+    <meta property="og:title" content="Multi-Channel Physiological Signal Analysis — Sebastian Guaqueta Jaar" />
+    <meta property="og:type" content="article" />
+    <link rel="icon" href="../../assets/sgj-mark.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="../../styles.css" />
+    <script src="../../script.js" defer></script>
+    <script src="media.js" defer></script>
+    <title>Multi-Channel Physiological Signal Analysis — Sebastian Guaqueta Jaar</title>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to main content</a>
+    <header class="site-header" data-header>
+      <a class="brand" href="../../" aria-label="Sebastian Guaqueta Jaar, home">
+        <span class="brand-mark" aria-hidden="true">SGJ</span>
+        <span>Sebastian Guaqueta Jaar</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a href="../../#work">Projects</a>
+        <a href="../../#about">About</a>
+        <a href="../../Sebastian-Guaqueta-Jaar-Resume.pdf" download>Résumé</a>
+      </nav>
+      <a class="header-contact" href="mailto:sebastian.guaquetajaar@duke.edu">Email me</a>
+    </header>
+
+    <main id="main" class="sleep-case">
+      <section class="case-hero page-width">
+        <a class="back-link" href="../../#work">← All projects</a>
+        <p class="kicker">Duke University · EGR 105 · Four-person engineering project</p>
+        <h1>Multi-Channel Physiological Signal Analysis</h1>
+        <p class="sleep-subtitle">Respiratory Signal Processing and Automated Sleep Study Reporting</p>
+        <p class="case-summary">Our team built a Python application to convert synchronized ECG, blood pressure, nasal respiration and oxygen saturation recordings into numerical measurements, event flags, waveform plots and automated PDF reports. My individual contribution was the respiratory detector: estimating breath timing and rate, and flagging long intervals between detected breaths.</p>
+        <dl class="case-facts">
+          <div><dt>Coursework</dt><dd>Fall 2025 · Pratt School of Engineering</dd></div>
+          <div><dt>My contribution</dt><dd>Respiratory analysis module and its integration</dd></div>
+          <div><dt>Technology</dt><dd>Python, NumPy, SciPy, Matplotlib, FPDF</dd></div>
+          <div><dt>Verification</dt><dd>Later retrospective audit of archived outputs and synthetic controls</dd></div>
+        </dl>
+        <ul class="sleep-jump-links" aria-label="On this page">
+          <li><a href="#my-work">Respiratory detector ↓</a></li>
+          <li><a href="#verification">Reproducibility ↓</a></li>
+          <li><a href="#reports">Generated reports ↓</a></li>
+        </ul>
+      </section>
+
+      <section class="case-section page-width" id="my-work">
+        <div class="case-section-label"><h2>Respiratory signal processing</h2></div>
+        <div class="sleep-prose">
+          <p class="lead">Small fluctuations should not be counted as separate breaths. I combined smoothing, trough prominence and minimum spacing to reduce false detections from small oscillations.</p>
+          <figure class="project-figure sleep-chart sleep-primary-chart">
+            <a href="../../assets/sleep-study/Respiration.webp" target="_blank" rel="noopener noreferrer" aria-label="Open full-size synthetic respiration graph">
+              <img src="../../assets/sleep-study/Respiration.webp" width="2048" height="1024" alt="Synthetic nasal respiration from zero to 60 seconds. Orange dots mark detected troughs. A shaded interval between troughs at 22 and 38 seconds spans 16 seconds." fetchpriority="high" />
+            </a>
+            <figcaption><strong>16-second interval between detected troughs.</strong> The original detector finds successive minima at 22 and 38 seconds, so the interval exceeds the 10-second rule and contributes one respiratory event flag. The imposed flat segment is shorter than the measured inter-trough gap. This is a synthetic audit demonstration using the original implementation; markers, shading and presentation styling were added later.</figcaption>
+          </figure>
+          <h3>Implemented algorithm</h3>
+          <figure class="sleep-architecture sleep-detector" aria-label="Respiratory processing pipeline">
+            <div class="sleep-pipeline-inputs">
+              <section class="sleep-flow-stage">
+                <h4>Prepare signal</h4>
+                <ol class="sleep-pipeline-stack">
+                  <li><strong>Centered moving average</strong><small>Five samples; up to two neighbors either side, truncated at boundaries</small></li>
+                  <li><strong>Invert smoothed signal</strong><small>Convert respiratory troughs into positive peaks</small></li>
+                </ol>
+              </section>
+              <section class="sleep-flow-stage">
+                <h4>Estimate timing</h4>
+                <ol class="sleep-pipeline-stack">
+                  <li><strong>Median timestamp interval</strong><small>At 250 Hz, Δt = 0.004 s</small></li>
+                  <li><strong>Convert minimum spacing</strong><small>max(1, round(1.5 s / Δt)) = 375 samples at 250 Hz</small></li>
+                </ol>
+              </section>
+            </div>
+            <div class="sleep-pipeline-arrows" aria-hidden="true"><span>↓</span><span>↓</span></div>
+            <div class="sleep-flow-stage sleep-flow-focus sleep-pipeline-detect">
+              <h4>SciPy trough detection</h4>
+              <strong>Find peaks of the inverted smoothed signal</strong>
+              <small>Minimum prominence ≥ 0.05 in input units · minimum distance of 1.5 seconds (converted to samples)</small>
+            </div>
+            <div class="sleep-pipeline-arrows" aria-hidden="true"><span>↓</span><span>↓</span></div>
+            <div class="sleep-pipeline-inputs">
+              <section class="sleep-flow-stage sleep-pipeline-outcome">
+                <h4>Respiratory rate</h4>
+                <strong class="sleep-formula" aria-label="60 times N minus one, divided by last trough time minus first trough time"><span>60(N−1)</span><span>t<sub>last</sub> − t<sub>first</sub></span></strong>
+                <small>Breaths/min; N ≥ 2 detected troughs and positive elapsed time</small>
+              </section>
+              <section class="sleep-flow-stage sleep-pipeline-outcome">
+                <h4>Long-gap detection</h4>
+                <strong>Consecutive troughs ≥ 10 s apart</strong>
+                <small>Record start, end and duration; count passed to the report</small>
+              </section>
+            </div>
+            <figcaption>The respiratory processing pipeline in the integrated coursework implementation. The sample distance is calculated from timestamps rather than hard-coded to a particular sampling rate.</figcaption>
+          </figure>
+          <p>The earlier standalone milestone used standard-library Python and returned JSON summaries. In the integrated version I adapted the approach to SciPy peak detection and event counting. The team handled file selection, common time-window analysis, the other channels and PDF generation.</p>
+        </div>
+      </section>
+
+      <section class="case-section page-width" id="workflow">
+        <div class="case-section-label"><h2>Multi-channel analysis</h2></div>
+        <div class="sleep-prose">
+          <p>The application loads synchronized CSV rows into NumPy arrays, applies the selected time window to the available channels, calls the four analysis modules, and assembles their outputs into a shared results dictionary. Matplotlib plots the available traces and FPDF creates the summary and per-signal pages.</p>
+          <figure class="sleep-architecture sleep-team-flow" aria-label="Team application workflow">
+            <div class="sleep-flow-stage">
+              <ol class="sleep-flow">
+                <li><strong>CSV input</strong><small>Shared timestamps</small></li>
+                <li><strong>Select interval</strong><small>Available channels</small></li>
+                <li><strong>Analyze</strong><small>Four signal modules</small></li>
+                <li><strong>Report</strong><small>Metrics, plots and PDF</small></li>
+              </ol>
+            </div>
+          </figure>
+          <p>In addition to nasal respiration, the team analyzed ECG peaks for heart rate, blood-pressure maxima and minima for systolic and diastolic estimates, and oxygen saturation for means, extrema and low-oxygen entries. The combined classroom label used the presence of respiratory and oxygen flags, not their temporal coincidence.</p>
+          <h3>Additional signal visualizations</h3>
+          <p class="sleep-gallery-note">All four graphs on this page are synthetic demonstrations generated during the later audit using the original implementation, with added visualization styling and annotations. They are not patient recordings.</p>
+          <div class="sleep-secondary-grid">
+            <figure class="project-figure sleep-chart sleep-oxygen-chart">
+              <a href="../../assets/sleep-study/Oxygen.webp" target="_blank" rel="noopener noreferrer" aria-label="Open full-size synthetic oxygen saturation graph">
+                <img src="../../assets/sleep-study/Oxygen.webp" width="2048" height="1024" alt="Synthetic oxygen saturation over 60 seconds, dipping below the 92 percent decision threshold and then recovering." loading="lazy" />
+              </a>
+              <figcaption><strong>Oxygen saturation.</strong> The artificial dip crosses the integrated software's 92% decision level and generates one oxygen event flag.</figcaption>
+            </figure>
+            <figure class="project-figure sleep-chart">
+              <a href="../../assets/sleep-study/ECG.webp" target="_blank" rel="noopener noreferrer" aria-label="Open full-size synthetic ECG graph">
+                <img src="../../assets/sleep-study/ECG.webp" width="2048" height="1024" alt="First eight seconds of synthetic ECG input, with regularly spaced positive peaks." loading="lazy" />
+              </a>
+              <figcaption><strong>ECG.</strong> First eight seconds of the artificial input. Both controls yield 75 detected ECG peaks and 75 bpm.</figcaption>
+            </figure>
+            <figure class="project-figure sleep-chart">
+              <a href="../../assets/sleep-study/Pressure.webp" target="_blank" rel="noopener noreferrer" aria-label="Open full-size synthetic blood pressure graph">
+                <img src="../../assets/sleep-study/Pressure.webp" width="2048" height="1024" alt="First eight seconds of synthetic blood pressure, cycling between 80 and 120 millimeters of mercury." loading="lazy" />
+              </a>
+              <figcaption><strong>Blood pressure.</strong> First eight seconds of the artificial pressure cycle, with 120/80 mmHg summary values in both controls.</figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <section class="case-section page-width" id="verification">
+        <div class="case-section-label"><h2>Reproducibility</h2></div>
+        <div class="sleep-prose">
+          <p class="lead">A later audit reran the original coursework implementation and compared its outputs against archived records.</p>
+          <dl class="sleep-audit-results">
+            <div><dt>5 of 5</dt><dd>Original CSV inputs processed and report writes completed</dd></div>
+            <div><dt>12 of 12</dt><dd>Historical milestone JSON outputs reproduced byte for byte</dd></div>
+            <div><dt>4 of 4</dt><dd>Available archived reports matched recalculated summary metrics and available event counts</dd></div>
+            <div><dt>2</dt><dd>Partial-channel datasets successfully produced reports with their remaining signals</dd></div>
+          </dl>
+          <p>The retrospective verification used full recording windows at the archived revision. Four inputs had archived reports for comparison; the fifth did not. JSON regeneration used the corresponding milestone code. The interactive file picker was not tested, and report comparisons concerned reported metrics and counts, not PDF bytes or pixels.</p>
+          <p class="sleep-note">These checks demonstrate software repeatability, not diagnostic accuracy, clinical validation or comprehensive test coverage.</p>
+        </div>
+      </section>
+
+      <section class="case-section page-width" id="controlled-results">
+        <div class="case-section-label"><h2>Controlled demonstrations</h2></div>
+        <div class="sleep-prose">
+          <p>During the later audit, two artificial inputs were generated, each with 15,001 rows sampled at 250 Hz over 60 seconds. The second input introduces a flat respiratory segment and an oxygen dip; ECG and pressure inputs remain unchanged.</p>
+          <table class="sleep-table sleep-comparison">
+            <caption>Recalculated outputs from the original reporting implementation (rounded for display)</caption>
+            <thead><tr><th scope="col">Measurement</th><th scope="col">Baseline</th><th scope="col">Simulated respiratory gap</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Recording duration</th><td>60 s</td><td>60 s</td></tr>
+              <tr><th scope="row">Heart rate</th><td>75 bpm</td><td>75 bpm</td></tr>
+              <tr><th scope="row">Respiratory rate</th><td>15.00 breaths/min</td><td>11.79 breaths/min</td></tr>
+              <tr><th scope="row">Blood pressure</th><td>120/80 mmHg</td><td>120/80 mmHg</td></tr>
+              <tr><th scope="row">Average oxygen saturation</th><td>97.01%</td><td>95.83%</td></tr>
+              <tr><th scope="row">Minimum oxygen saturation</th><td>96.60%</td><td>89.21%</td></tr>
+              <tr><th scope="row">Respiratory event flags</th><td>0</td><td>1</td></tr>
+              <tr><th scope="row">Oxygen event flags</th><td>0</td><td>1</td></tr>
+            </tbody>
+          </table>
+          <p>These controlled inputs demonstrate the expected software response to a changed signal. They do not model human physiology or establish real-world clinical performance.</p>
+        </div>
+      </section>
+
+      <section class="case-section page-width" id="reports">
+        <div class="case-section-label"><h2>Automated reporting</h2></div>
+        <div class="sleep-prose">
+          <p>These two five-page reports were generated during the later audit by the original FPDF reporting implementation. Each contains a numerical summary followed by separate ECG, blood pressure, respiration and oxygen saturation pages.</p>
+          <div class="sleep-report-grid">
+            <article class="sleep-media-slot sleep-report-card">
+              <h3>Baseline</h3>
+              <p>Regular artificial signals with no respiratory or oxygen event flags.</p>
+              <div class="sleep-report-links">
+                <a class="button button-dark" href="../../assets/sleep-study/Synthetic_baseline.pdf" target="_blank" rel="noopener noreferrer" aria-label="Preview the baseline PDF report in a new tab">Preview PDF ↗</a>
+                <a class="project-link" href="../../assets/sleep-study/Synthetic_baseline.pdf" download>Download PDF ↓</a>
+              </div>
+            </article>
+            <article class="sleep-media-slot sleep-report-card">
+              <h3>Simulated respiratory gap</h3>
+              <p>Artificial gap and oxygen dip producing one event flag of each type.</p>
+              <div class="sleep-report-links">
+                <a class="button button-dark" href="../../assets/sleep-study/Synthetic_gap.pdf" target="_blank" rel="noopener noreferrer" aria-label="Preview the simulated respiratory gap PDF report in a new tab">Preview PDF ↗</a>
+                <a class="project-link" href="../../assets/sleep-study/Synthetic_gap.pdf" download>Download PDF ↓</a>
+              </div>
+            </article>
+          </div>
+          <p class="sleep-note">The PDFs retain the assignment's original “Diagnosis” field, plot formatting and unrounded values. The labels are educational software classifications, not medical diagnoses. Only synthetic reports are published.</p>
+        </div>
+      </section>
+
+      <section class="case-section page-width">
+        <div class="case-section-label"><h2>Engineering limitations</h2></div>
+        <div class="sleep-prose">
+          <p>Prominence and spacing help reject small fluctuations, but weak breaths can be missed; a missed trough may therefore create a long interval. The algorithm flags gaps between detected troughs only, so it does not score leading or trailing pauses, and a completely flat trace may produce no flags.</p>
+          <p>Threshold-based oxygen entries lack a persistence requirement, and the integrated classroom classification does not test whether respiratory and oxygen events coincide. Sensor units and polarity, irregular timestamps, missing values, window boundaries and dropout need more rigorous handling. Independent, annotated datasets and defined acceptance criteria would be necessary to estimate clinical accuracy.</p>
+          <p class="sleep-note">This was an educational software prototype, not a clinically validated diagnostic tool. No medical-device certification, clinical testing or measured diagnostic accuracy is claimed.</p>
+          <h3>Technical skills</h3>
+          <ul class="simple-tags sleep-tags" aria-label="Technical skills">
+            <li>Python</li><li>NumPy</li><li>SciPy</li><li>Matplotlib</li><li>FPDF</li><li>Signal processing</li><li>Peak detection</li><li>Time-series analysis</li><li>Reproducibility</li><li>Automated reporting</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="case-section page-width" id="presentation">
+        <div class="case-section-label"><h2>Original presentation</h2></div>
+        <div class="sleep-prose">
+          <section class="sleep-media-slot" aria-labelledby="video-title">
+            <h3 id="video-title">Course project presentation</h3>
+            <p class="sleep-media-status" data-media-empty="videos">Original presentation video not yet posted.</p>
+            <div class="sleep-media-items" data-media-list="videos"></div>
+          </section>
+        </div>
+      </section>
+
+      <nav class="case-navigation page-width" aria-label="Project navigation">
+        <a href="../../#work">← All projects</a>
+        <a href="../jurassic-duke/">Autonomous thermal detection robot →</a>
+      </nav>
+    </main>
+    <footer class="site-footer page-width">
+      <p>© <span data-year>2026</span> Sebastian Guaqueta Jaar</p>
+      <a href="mailto:sebastian.guaquetajaar@duke.edu">sebastian.guaquetajaar@duke.edu</a>
+    </footer>
+  </body>
+</html>
